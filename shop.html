@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="fontawesome-free-5.15.1-web/fontawesome-free-5.15.1-web/css/all.css">
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="main.css">
+    <script src="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+   <style>
+    body{
+      overflow-x: hidden;
+    }
+    .sec1{
+       background: url(photos/0d1114c930fc465dba513fc9e3f46dd8watermark.png);
+        background-size: cover;
+        height: 400px;
+        margin-top: 84px;
+    }
+     :root{
+      --green:#2c9b59;
+      --muted:#6c757d;
+      --card-bg:#fbfcfb;
+      --accent:#eaf7ee;
+    }
+    *{box-sizing:border-box}
+    /* second section */
+
+    
+    /* body {
+      background: #fbf9f7;
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden; /* Prevent scroll globally */
+    /* } */ 
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 60vh;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      overflow: hidden; /* Prevent overflow causing scroll */
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform 1s ease-in-out;
+    }
+
+    .carousel img {
+      position: absolute;
+      width: 40%;
+      max-width: 380px;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: all 1s ease-in-out;
+      opacity: 0.7;
+    }
+
+    .carousel img.active {
+      transform: translateZ(200px) scale(1.1);
+      opacity: 1;
+      z-index: 5;
+    }
+
+    .carousel img.left {
+      transform: translateX(-220px) rotateY(25deg);
+      z-index: 3;
+    }
+
+    .carousel img.right {
+      transform: translateX(220px) rotateY(-25deg);
+      z-index: 3;
+    }
+
+    /* Medium Screens */
+    @media (max-width: 992px) {
+      .carousel-wrapper {
+        max-width: 90%;
+        height: 50vh;
+      }
+      .carousel img {
+        width: 55%;
+      }
+      .carousel img.active {
+        transform: translateZ(150px) scale(1.05);
+      }
+      .carousel img.left {
+        transform: translateX(-160px) rotateY(20deg);
+      }
+      .carousel img.right {
+        transform: translateX(160px) rotateY(-20deg);
+      }
+    }
+
+    /* Small Screens */
+    @media (max-width: 768px) {
+      .carousel-wrapper {
+        height: 45vh;
+      }
+      .carousel img {
+        width: 70%;
+      }
+      .carousel img.active {
+        transform: translateZ(100px) scale(1.05);
+      }
+      .carousel img.left {
+        transform: translateX(-110px) rotateY(15deg);
+      }
+      .carousel img.right {
+        transform: translateX(110px) rotateY(-15deg);
+      }
+    }
+
+    /* Extra Small Screens */
+    @media (max-width: 480px) {
+      .carousel-wrapper {
+        height: 40vh;
+      }
+      .carousel img {
+        width: 85%;
+      }
+      .carousel img.active {
+        transform: translateZ(70px) scale(1.05);
+      }
+      .carousel img.left {
+        transform: translateX(-70px) rotateY(10deg);
+      }
+      .carousel img.right {
+        transform: translateX(70px) rotateY(-10deg);
+      }
+    }
+     /* Small feature */
+     .feature-box{background:var(--card-bg); border:1px solid #eef4ec; padding:18px;
+       border-radius:8px;
+        text-align:center
+      }
+    .feature-box .bi{font-size:1.2rem;
+       color:var(--green);
+        margin-bottom:.2rem
+      }
+      /* new product */
+      /* product grid */
+    .product-card{
+      background:#fff;
+      border:1px solid #eef4ec;
+      border-radius:10px;
+      padding:12px;
+      transition:transform .22s, box-shadow .22s;
+    }
+    .product-card:hover{transform:translateY(-6px); box-shadow:0 10px 30px rgba(14,34,20,.06)}
+    .price{font-weight:700; color:var(--green)}
+
+    /* left big tile style */
+    .big-tile{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .big-tile img{width:100%; height:100%; object-fit:cover; border-radius:8px}
+
+    /* small product image */
+    .small-thumb{height:120px; object-fit:cover; border-radius:6px}
+
+    /* promo banner */
+    .promo{
+      background:linear-gradient(90deg, rgba(232, 249, 236, 0.4) 0%, rgba(255,255,255,1) 100%);
+      border-radius:10px;
+      padding:22px;
+      display:flex;
+      gap:20px;
+      align-items:center;
+      margin:2.2rem 0;
+    }
+    .promo img{max-width:40%; border-radius:8px}
+  
+
+
+
+
+
+
+   </style>
+   
+</head>
+<body>
+    <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png" alt="" class="me-2" style="width:100px;">
+        <div>
+          <h6 class="h5-font">Pure</h6>
+          <h6 class="h5-font"><span>FLOWER SHOP</span></h6>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center">
+          <li class="nav-item"><a class="link-item nav-link " href="index.html">Home</a></li>
+          <li class="nav-item"><a class="link-item nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="About.html">About</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Services.html">Services</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Team.html">Team</a></li>
+
+          <!-- Fixed Dropdown with rotating arrow -->
+          <li class="nav-item dropdown">
+            <a class="nav-link link-item dropdown-toggle d-flex align-items-center justify-content-center"
+              href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              More 
+            </a>
+            <ul class="dropdown-menu text-center" aria-labelledby="moreDropdown">
+              <li><a class="dropdown-item" href="product sample1.html">Product Details</a></li>
+              <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+              <li><a class="dropdown-item" href="contact-sample.html">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto d-flex flex-row">
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-search"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-sign-out-alt"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-heart"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-user"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+ 
+   <!-- Intro -->
+    <section class="sec1">
+      <div class="container-fluid px-0">
+    <div class="row justify-content-center g-0">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="carousel-wrapper mx-auto">
+          <div class="carousel" id="carousel3D">
+            <img src="shop/download (3).jpeg" class="active" alt="1">
+            <img src="shop/download (4).jpeg" class="right" alt="2">
+            <img src="shop/download (6).jpeg" class="left" alt="3">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    </section>
+    <!-- Small feature -->
+    <section class="sec2">
+      <div class="container">
+         <div class="row mt-4 gx-3 gy-3">
+            <div class="col-4">
+              <div class="feature-box">
+                <div class="bi bi-truck"></div>
+                <small class="d-block">Free Shipping</small>
+                <small class="text-muted">On orders over $50</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="feature-box">
+                <div class="bi bi-headset"></div>
+                <small class="d-block">24/7 Support</small>
+                <small class="text-muted">We are here to help</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="feature-box">
+                <div class="bi bi-arrow-repeat"></div>
+                <small class="d-block">Money Back</small>
+                <small class="text-muted">30 days guarantee</small>
+              </div>
+            </div>
+          </div>
+      </div>
+
+    </section>
+    <!-- new product -->
+      <section class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0">New Products</h4>
+      <div>
+        <button class="btn btn-sm btn-outline-secondary me-2"><i class="bi bi-arrow-left"></i></button>
+        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Grid: left big tile (4 cols) + right 8 cols with 6 small products (3 columns x 2 rows) -->
+    <div class="row g-3">
+      <!-- LEFT: big promo tile (takes full height on large screens) -->
+      <div class="col-lg-4">
+        <div class="product-card big-tile p-3" style="height:100%;">
+          <div>
+            <div class="badge bg-success rounded-pill mb-2">-50%</div>
+            <img src="shop/31 Things Under $40 From Target That’ll Feel Surprisingly Luxurious.jpeg" alt="house plant big">
+          </div>
+
+          <div class="mt-3">
+            <h5 class="mb-1">House Plant</h5>
+            <p class="text-muted mb-2">Sale Summer Store — perfect for modern interiors</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="price">$19.00</span>
+                <span class="text-muted text-decoration-line-through ms-2">$38.00</span>
+              </div>
+              <div>
+                <button class="btn btn-outline-success btn-sm me-2"><i class="bi bi-heart"></i></button>
+                <button class="btn btn-outline-success btn-sm"><i class="bi bi-cart-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: six small product tiles (3 columns x 2 rows on lg, responsive) -->
+      <div class="col-lg-8">
+        <div class="row g-3">
+          <!-- Product 1 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="shop/CÂY TRẦU BÀ CHÂN VỊT.jpeg" alt="succulent">
+              <h6 class="mb-1">Gold Ceramic Succulent</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$15.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="shop/download__1_-removebg-preview.png" alt="fiddle leaf">
+              <h6 class="mb-1">Fiddle Leaf Fig</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$65.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="shop/Houseplants__Vessels___Plant_Tools___Pigment-removebg-preview.png" alt="snake plant">
+              <h6 class="mb-1">Potted Snake Plant</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$29.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 4 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="photos/anotherone/download.jpeg" alt="aloe">
+              <h6 class="mb-1">Aloe Vera</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$12.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 5 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="photos/Ficus Elastica.jpeg" alt="mini cactus">
+              <h6 class="mb-1">Mini Cactus</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$8.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 6 -->
+          <div class="col-sm-6 col-md-4">
+            <div class="product-card text-center p-2 h-100 d-flex flex-column">
+              <img class="small-thumb mb-2" src="photos/ผลการค้นหารูปภาพโดย Google สำหรับhttps___png_pngtree.com_png-clipart_20240923_original_pngtree-a-fern-plant-in-white-pot-png-image_16067159.png" alt="potted green">
+              <h6 class="mb-1">Friendly Agave</h6>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <div><span class="price">$35.00</span></div>
+                <button class="btn btn-sm btn-outline-success"><i class="bi bi-cart"></i></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Another Part -->
+    <section class="container">
+    <div class="promo">
+      <div style="flex:1">
+        <h5 class="mb-2">Succulent Garden Gift Boxes</h5>
+        <p class="mb-3 text-muted">Perfect for birthdays, housewarmings, or to brighten someone's day. Ready-to-ship sets packaged with care.</p>
+        <a class="btn btn-success" href="#">Explore The Shop</a>
+      </div>
+      <img src="photos/Silver Dollar Eucalyptus Spray.jpeg" class=" h-25 w-25" alt="succulents">
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+     <script>
+    const images = document.querySelectorAll('#carousel3D img');
+    let current = 0;
+
+    function updateCarousel() {
+      images.forEach(img => img.className = '');
+      const left = (current - 1 + images.length) % images.length;
+      const right = (current + 1) % images.length;
+      images[current].classList.add('active');
+      images[left].classList.add('left');
+      images[right].classList.add('right');
+    }
+
+    setInterval(() => {
+      current = (current + 1) % images.length;
+      updateCarousel();
+    }, 4000);
+  </script>
+      
+  
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!-- footer -->
+       <section class="sec5 ">
+  <div class="container-fluid">
+    <div class="row align-items-center py-5">
+
+      <!-- Logo and Social -->
+      <div class="col-lg-3 col-md-4 col-12 mb-4 mb-lg-0 text-center text-lg-start " >
+        <div class="d-flex align-items-center justify-content-center justify-content-lg-start mb-3">
+          <div class="logo me-2">
+            <img src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png" class="img-fluid" alt="Logo" style="max-width:60px;">
+          </div>
+          <div class="logo-name">
+            <p class="mb-0">Pure</p>
+            <p class="my-0"><span>FOLOWER SHOP</span></p>
+          </div>
+        </div>
+
+        <div class="social-icons text-center text-lg-start">
+          <i class="fab fa-instagram mx-2 icon"></i>
+          <i class="fab fa-facebook mx-2 icon"></i>
+          <i class="fab fa-youtube mx-2 icon"></i>
+          <i class="fab fa-github mx-2 icon"></i>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-9 col-md-8 col-12">
+        <div class="row text-center text-lg-start">
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>CONTACT</span></p>
+            <p>info@xtraflower.com</p>
+            <p>+1 (800) 345 – 678</p>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>ADDRESS</span></p>
+            <p>1079 Terry Lane,</p>
+            <p>Winter Park, Florida</p>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>WORKING HOURS</span></p>
+            <p>Mon-Fri 9 ~ 18</p>
+            <p>Sat-Sun 10 ~ 20</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+      </section>
+
+
+
+
+
+
+
+
+
+    
+</body>
+</html>

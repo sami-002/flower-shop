@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="fontawesome-free-5.15.1-web/fontawesome-free-5.15.1-web/css/all.css">
+    <script src="bootstrap-5.0.2-dist/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+    /* body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f8fff9 0%, #e7f5e7 100%);
+      color: #1b2b1b;
+      overflow-x: hidden;
+    } */
+
+
+    /* Navbar */
+    /* .navbar {
+      background: transparent;
+      padding: 1.5rem 2rem;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: #004d2d;
+      font-size: 1.5rem;
+    }
+    .navbar-nav .nav-link {
+      color: #1b2b1b !important;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #5aaa4e !important;
+    } */
+     body{
+        background: url(photos/pricing/Richafuji\ photos\,\ images\,\ assets_LE_upscale_ultra_x4_size_of_changes_10_intensity_10.jpg);
+        background-size: cover;
+        height: 150vh;
+        background-repeat: no-repeat;
+     }
+
+    /* Hero Section */
+    .hero {
+      padding: 5rem 2rem 3rem;
+      position: relative;
+      margin-top: 70px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #0b2e13;
+    }
+    .hero p {
+      color: #3c4c3c;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    /* Buttons */
+    .btn-green {
+      background-color: #6bbf59;
+      color: white;
+      border: none;
+      transition: all 0.3s;
+      border-radius: 8px;
+    }
+    .btn-green:hover {
+      background-color: #5aaa4e;
+      transform: scale(1.05);
+    }
+    .btn-outline-green {
+      border: 2px solid #6bbf59;
+      color: #6bbf59;
+      border-radius: 8px;
+      transition: all 0.3s;
+    }
+    .btn-outline-green:hover {
+      background-color: #6bbf59;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    /* Hero Image */
+    .hero-img {
+      position: absolute;
+      right: 5%;
+      top: 10%;
+      width: 300px;
+      max-width: 45%;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Product Cards */
+    .product-card {
+      border: 1px solid #d3e8d3;
+      border-radius: 20px;
+      background-color: white;
+      transition: all 0.4s ease;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      margin-bottom: 1rem;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(100, 150, 100, 0.2);
+      background: linear-gradient(180deg, #f5fff5 0%, #e4f7e4 100%);
+    }
+
+    .product-card:hover img {
+      transform: scale(1.15) rotate(2deg);
+    }
+
+    .product-card .btn {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+
+    .product-card:hover .btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(107,191,89,0.15), transparent 70%);
+      transform: scale(0);
+      transition: transform 0.6s ease;
+      border-radius: 50%;
+    }
+
+    .product-card:hover::before {
+      transform: scale(1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #557b55;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero {
+        text-align: center;
+      }
+      .hero-img {
+        position: static;
+        margin: 2rem auto;
+        display: block;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    
+           <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png" alt="" class="me-2" style="width:100px;">
+        <div>
+          <h6 class="h5-font">Pure</h6>
+          <h6 class="h5-font"><span>FLOWER SHOP</span></h6>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center">
+          <li class="nav-item"><a class="link-item nav-link " href="index.html">Home</a></li>
+          <li class="nav-item"><a class="link-item nav-link " href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="About.html">About</a></li>
+          <li class="nav-item"><a class="link-item nav-link " href="Services.html">Services</a></li>
+          <li class="nav-item"><a class="link-item nav-link active" href="Pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Team.html">Team</a></li>
+
+          <!-- Fixed Dropdown with rotating arrow -->
+          <li class="nav-item dropdown">
+            <a class="nav-link link-item dropdown-toggle d-flex align-items-center justify-content-center"
+              href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              More 
+            </a>
+            <ul class="dropdown-menu text-center" aria-labelledby="moreDropdown">
+              <li><a class="dropdown-item" href="product sample1.html">Product Details</a></li>
+              <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+              <li><a class="dropdown-item" href="contact-sample.html">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto d-flex flex-row">
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-search"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-sign-out-alt"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-heart"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-user"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+     <!-- Hero Section -->
+  <section class="hero container position-relative ">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <p class="text-uppercase fw-medium small">The best plants for your office</p>
+        <h1>Plants for Office</h1>
+        <p>Office plants have an important role. They can lift your mood, reduce emotional stress, and boost productivity.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <button class="btn1 px-4 py-2">Catalog</button>
+          <button class="btn1 px-4 py-2">Consultation</button>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <img src="shop/31_Things_Under__40_From_Target_That_ll_Feel_Surprisingly_Luxurious-removebg-preview.png" class="hero-img img-fluid" alt="Hanging Plant">
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Section -->
+  <section class="container py-5">
+    <div class="row gy-4 justify-content-center">
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="photos/pricing/Chinese vase flower arrangement.jpeg" alt="Snake Plant">
+          <h5>Snake Plant</h5>
+          <p class="text-muted small">Improves air quality and easy to maintain.</p>
+          <p class="fw-bold">$19.99</p>
+          <button class="btn btn-green w-100">Buy</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="photos/pricing/Download free image of Decorative indoor potted plant by nun about green leaves, potted plant, flower, leaves, and plant 15041433.jpeg" alt="Peace Lily">
+          <h5>Peace Lily</h5>
+          <p class="text-muted small">Perfect for office environment with low light.</p>
+          <p class="fw-bold">$23.00</p>
+          <button class="btn btn-green w-100">Buy</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="photos/pricing/Succulents composition in potted _ Premium AI-generated image.jpeg" alt="Bird of Paradise">
+          <h5>Bird of Paradise</h5>
+          <p class="text-muted small">Tropical look and enhances mood.</p>
+          <p class="fw-bold">$32.00</p>
+          <button class="btn btn-green w-100">Buy</button>
+        </div>
+      </div>
+      <div class="col-md-3 col-sm-6">
+        <div class="product-card">
+          <img src="photos/pricing/Houseplant plant isolated image on a white background _ Premium AI-generated image (1).jpeg" alt="Anthurium">
+          <h5>Anthurium</h5>
+          <p class="text-muted small">Elegant with bright red flowers.</p>
+          <p class="fw-bold">$23.00</p>
+          <button class="btn btn-green w-100">Buy</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec5 ">
+  <div class="container-fluid">
+    <div class="row align-items-center py-5">
+
+      <!-- Logo and Social -->
+      <div class="col-lg-3 col-md-4 col-12 mb-4 mb-lg-0 text-center text-lg-start " >
+        <div class="d-flex align-items-center justify-content-center justify-content-lg-start mb-3">
+          <div class="logo me-2">
+            <img src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png" class="img-fluid" alt="Logo" style="max-width:60px;">
+          </div>
+          <div class="logo-name">
+            <p class="mb-0">Pure</p>
+            <p class="my-0"><span>FOLOWER SHOP</span></p>
+          </div>
+        </div>
+
+        <div class="social-icons text-center text-lg-start">
+          <i class="fab fa-instagram mx-2 icon"></i>
+          <i class="fab fa-facebook mx-2 icon"></i>
+          <i class="fab fa-youtube mx-2 icon"></i>
+          <i class="fab fa-github mx-2 icon"></i>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="col-lg-9 col-md-8 col-12">
+        <div class="row text-center text-lg-start">
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>CONTACT</span></p>
+            <p>info@xtraflower.com</p>
+            <p>+1 (800) 345 – 678</p>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>ADDRESS</span></p>
+            <p>1079 Terry Lane,</p>
+            <p>Winter Park, Florida</p>
+          </div>
+          <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <p><span>WORKING HOURS</span></p>
+            <p>Mon-Fri 9 ~ 18</p>
+            <p>Sat-Sun 10 ~ 20</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+     </section>
+
+
+    
+</body>
+</html>

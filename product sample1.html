@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flower Shop — Product Showcase</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="fontawesome-free-5.15.1-web/fontawesome-free-5.15.1-web/css/all.css">
+   <link rel="stylesheet" href="main.css">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    :root{
+      --green-1:#f0fbf2;
+      --green-2:#dff7df;
+      --accent:#183d15;
+      --text-dark:#173b2b;
+      --muted:#23462a;
+      --card-bg:#ffffff;
+      --max-width:820px;
+    }
+
+    html,body{height:100%}
+    body{
+      /* background: linear-gradient(180deg, #fbfefe 0%, #f3fff6 100%); */
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text-dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      margin:0;
+      padding:40px 16px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+    }
+
+    /* centered tall main card */
+    .page-card{
+      width:100%;
+      max-width:var(--max-width);
+      background:var(--card-bg);
+      border-radius:36px;
+      padding:36px;
+      box-shadow: 0 8px 30px rgba(18,45,24,0.06);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* subtle background pattern like the image */
+    .page-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(107,142,114,0.02) 0 120px, transparent 121px),
+        radial-gradient(circle at 90% 90%, rgba(107,142,114,0.02) 0 140px, transparent 141px);
+      pointer-events:none;
+    }
+
+    /* top bar small */
+    .top-bar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:6px;
+    }
+    .brand{
+      font-weight:700;
+      letter-spacing:2px;
+      color:var(--muted);
+      font-size:0.85rem;
+    }
+    .contact{
+      font-size:0.78rem;
+      color:var(--muted);
+    }
+
+    /* layout grid inside card similar to the photo */
+    .layout{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: auto;
+      gap:28px 24px;
+      align-items:stretch;
+    }
+
+    /* headline left-top */
+    .hero-block{
+      grid-column:1 / 2;
+      padding:8px 12px;
+      align-self:start;
+    }
+    .hero-title{
+      font-family: 'Playfair Display', serif;
+      font-size:2rem;
+      margin:6px 0 6px;
+      line-height:1.02;
+      font-weight:700;
+      color:var(--text-dark);
+    }
+    .hero-sub{
+      color:var(--muted);
+      font-weight:300;
+      margin-bottom:12px;
+    }
+    .intro-btn{
+      border:none;
+      background:transparent;
+      color:var(--text-dark);
+      font-weight:600;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:0.9rem;
+    }
+
+    /* big curved product card top-right */
+    .card-shape{
+      position:relative;
+      background:var(--green-1);
+      border-radius:48px 6px 48px 6px; /* asymmetric curve to mimic image */
+      padding:20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      min-height:200px;
+    }
+
+    /* product image within curved block */
+    .product-figure{
+      width:230px;
+      height:230px;
+      background:linear-gradient(180deg, #ffffff 0%, #f0fff0 100%);
+      border-radius:28px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 30px rgba(21,60,32,0.06);
+      transform:translateY(-6px);
+    }
+    .product-figure img{
+      width:78%;
+      height:auto;
+      display:block;
+    }
+
+    /* middle left rounded block (soft pink in source, now pale green) */
+    .mid-left{
+      background:var(--green-2);
+      border-radius: 6px 48px 6px 48px;
+      padding:18px;
+      min-height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* center-right text area */
+    .center-text{
+      padding:6px 6px;
+    }
+    .title-large{
+      font-size:1.15rem;
+      font-weight:700;
+      margin-bottom:6px;
+      display:flex;
+      align-items:baseline;
+      gap:8px;
+    }
+    .title-large .script{
+      font-family: 'Playfair Display', serif;
+      color:var(--accent);
+      font-weight:700;
+      font-size:1rem;
+      transform:translateY(-2px);
+    }
+    .meta{
+      color:var(--muted);
+      font-size:0.85rem;
+      line-height:1.45;
+    }
+
+    /* bottom-right shape */
+    .bottom-right{
+      background:#eefaf0;
+      border-radius: 6px 48px 48px 6px;
+      padding:18px;
+      min-height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* product text column */
+    .text-col{
+      padding:6px 12px;
+    }
+    .cta{
+      margin-top:10px;
+      color:var(--text-dark);
+      font-weight:600;
+      text-decoration:none;
+      border-bottom:2px solid rgba(0,0,0,0.04);
+      display:inline-block;
+      padding-bottom:2px;
+    }
+
+    /* footer small */
+    .card-footer{
+      text-align:center;
+      margin-top:18px;
+      color:var(--muted);
+      font-size:0.82rem;
+      letter-spacing:1px;
+    }
+
+    /* responsive tweaks */
+    @media (max-width:900px){
+      .layout{ grid-template-columns: 1fr; gap:18px }
+      .product-figure{ width:170px; height:170px }
+      .page-card{ padding:20px; border-radius:28px; }
+    }
+
+    /* reveal animation helpers */
+    .reveal{
+      opacity:0;
+      transform:translateY(20px) scale(.99);
+      transition: all 700ms cubic-bezier(.2,.9,.3,1);
+    }
+    .reveal.visible{
+      opacity:1;
+      transform:none;
+    }
+
+    /* hover style and pointer for images */
+    .product-figure{ cursor:pointer }
+    .product-figure:hover{ transform: translateY(-6px) scale(1.01); transition: transform 300ms ease; }
+
+    /* modal product image small */
+    .modal-product {
+      width:140px;
+      height:140px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#fff,#f6fff6);
+      box-shadow:0 8px 26px rgba(21,60,32,0.06);
+      margin-right:16px;
+    }
+
+    /* add to cart button style */
+    .add-cart-btn{
+      background:var(--accent);
+      color:white;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(111,191,106,0.18);
+    }
+  </style>
+</head>
+<body>
+       <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png" alt="" class="me-2" style="width:100px;">
+        <div>
+          <h6 class="h5-font">Pure</h6>
+          <h6 class="h5-font"><span>FLOWER SHOP</span></h6>
+        </div>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center">
+          <li class="nav-item"><a class="link-item nav-link " href="index.html">Home</a></li>
+          <li class="nav-item"><a class="link-item nav-link " href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="About.html">About</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Services.html">Services</a></li>
+          <li class="nav-item"><a class="link-item nav-link" href="Pricing.html">Pricing</a></li>
+          <li class="nav-item"><a class="link-item nav-link " href="Team.html">Team</a></li>
+
+          <!-- Fixed Dropdown with rotating arrow -->
+          <li class="nav-item dropdown">
+            <a class="nav-link link-item active dropdown-toggle d-flex align-items-center justify-content-center"
+              href="#" id="moreDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              More 
+            </a>
+            <ul class="dropdown-menu text-center" aria-labelledby="moreDropdown">
+              <li><a class="dropdown-item dropdown1 active" href="product sample1.html">Product Details</a></li>
+              <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+              <li><a class="dropdown-item" href="contact-sample.html">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <ul class="navbar-nav ms-auto d-flex flex-row">
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-search"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-sign-out-alt"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-heart"></i></a></li>
+          <li class="nav-item mx-2"><a class="list-item-link-icon nav-link" href="#"><i class="fa fa-user"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-card mt-5">
+    <div class="top-bar">
+      <div class="brand">FOXPRO</div>
+      <div class="contact">CONTACT US</div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: Hero heading -->
+      <div class="hero-block reveal" data-reveal>
+        <div class="hero-title"><span style="color:var(--accent); font-family:'Playfair Display', serif; font-weight:700; margin-right:8px">Design</span> NOTHING CAN STOP</div>
+        <div class="hero-title" style="font-size:1.1rem; margin-top:-6px; color:var(--muted)">A GOOD IDEA</div>
+        <div class="hero-sub">Flower-inspired product/package mockups that feel fresh and premium.</div>
+        <button class="intro-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 3v18l15-9L5 3z" fill="currentColor"/></svg> INTRO VIDEO</button>
+      </div>
+
+      <!-- RIGHT: Top-right curved product card -->
+      <div class="card-shape reveal" data-reveal>
+        <div class="product-figure" data-product='{"title":"Bloom Bottle","desc":"A floral scented bottle with soft notes, elegant label." , "img":"photos/pricing/Download free image of Decorative indoor potted plant by nun about green leaves, potted plant, flower, leaves, and plant 15041433.jpeg"}'>
+          <img src="photos/pricing/Download free image of Decorative indoor potted plant by nun about green leaves, potted plant, flower, leaves, and plant 15041433.jpeg" alt="bottle">
+        </div>
+      </div>
+
+      <!-- MIDDLE LEFT: pink-like block in original, now pale green -->
+      <div class="mid-left reveal" data-reveal>
+        <div class="product-figure" data-product='{"title":"Petal Care","desc":"Nourishing formula with floral extracts.","img":"photos/pricing/Houseplant plant isolated image on a white background _ Premium AI-generated image (1).jpeg"}' style="width:200px;height:200px;border-radius:22px">
+          <img src="photos/pricing/Houseplant plant isolated image on a white background _ Premium AI-generated image (1).jpeg">
+        </div>
+      </div>
+
+      <!-- CENTER-RIGHT: text area similar to 'FOXPRO design' -->
+      <div class="center-text reveal" data-reveal>
+        <div class="title-large"><span class="script">FOXPRO</span> <div style="font-size:0.92rem; color:var(--muted); margin-left:6px;">PRODUCT DESIGNING IDEA</div></div>
+        <div class="meta">
+          Branding iPhone creative achieve synergy; we mix natural extracts and premium packaging to make products that look & feel like boutique floral lines. Sustainable materials, elegant finishes, and soft pastel palettes.
+        </div>
+      </div>
+
+      <!-- BOTTOM LEFT: text area 'Your product for future' -->
+      <div class="text-col reveal" data-reveal>
+        <div style="font-size:0.92rem; color:var(--muted); margin-bottom:8px;"><span style="font-family:'Playfair Display', serif; color:var(--accent); font-weight:700">Your</span> PRODUCT FOR</div>
+        <div style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">FUTURE</div>
+        <div class="meta" style="margin-bottom:10px;">
+          Pitch innovative designs and refined floral aromas. We partner design + scent to create a product the market will remember.
+        </div>
+        <a class="cta" href="#">ORDER NOW →</a>
+      </div>
+
+      <!-- BOTTOM RIGHT curved block -->
+      <div class="bottom-right reveal" data-reveal>
+        <div class="product-figure" data-product='{"title":"Lavish Mist","desc":"Light mist with lavender and rose notes.","img":"photos/pricing/Philodendron erubescens Green Princess.jpeg"}' style="width:220px;height:220px;border-radius:26px">
+          <img src="photos/pricing/Philodendron erubescens Green Princess.jpeg" alt="bottle3">
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="card-footer">DESIGNED BY TEAMGREENPETALS
+        
+    </div>
+  </div>
+  
+
+  <!-- Modal (single modal reused) -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content p-3">
+        <div class="d-flex align-items-center">
+          <div class="modal-product">
+            <img id="modal-img" src="" alt="product" style="width:88px;height:auto;border-radius:8px;">
+          </div>
+          <div>
+            <h5 id="modal-title" style="margin:0 0 6px 0; color:var(--text-dark)"></h5>
+            <p id="modal-desc" style="margin:0;color:var(--muted);font-size:0.92rem"></p>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+          <button class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Close</button>
+          <button id="addCart" class="add-cart-btn">🛒 Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast cart counter (simple) -->
+  <div id="cartToast" style="position:fixed; right:22px; bottom:22px; z-index:1200; display:none;">
+    <div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Cart</strong>
+        <small>just now</small>
+        <button type="button" class="btn-close ms-2 mb-1" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body" id="toastBody">Added to cart</div>
+    </div>
+  </div>
+  
+
+  <!-- Bootstrap bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // IntersectionObserver reveal on scroll
+    (function(){
+      const obsOptions = { threshold: 0.12 };
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, obsOptions);
+
+      document.querySelectorAll('[data-reveal]').forEach(el=> observer.observe(el));
+    })();
+
+    // product modal open: delegate clicks from .product-figure
+    const modalEl = document.getElementById('productModal');
+    const bsModal = new bootstrap.Modal(modalEl);
+    let currentProduct = null;
+
+    document.querySelectorAll('.product-figure').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        const info = el.dataset.product ? JSON.parse(el.dataset.product) : null;
+        if(!info) return;
+        currentProduct = info;
+        document.getElementById('modal-title').textContent = info.title;
+        document.getElementById('modal-desc').textContent = info.desc;
+        document.getElementById('modal-img').src = info.img;
+        bsModal.show();
+      });
+    });
+
+    // Add to cart action (simple toast)
+    document.getElementById('addCart').addEventListener('click', ()=>{
+      const toastWrap = document.getElementById('cartToast');
+      document.getElementById('toastBody').textContent = (currentProduct?.title || 'Item') + ' added to cart';
+      toastWrap.style.display = 'block';
+      setTimeout(()=> { toastWrap.style.display = 'none'; }, 2200);
+      // optionally: close modal
+      bsModal.hide();
+    });
+
+    // small improvement: allow keyboard dismissal of toasts etc
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') {
+        const modal = bootstrap.Modal.getInstance(modalEl);
+        if(modal) modal.hide();
+      }
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harper Floral — Exact Gallery</title>
+  <link rel="stylesheet" href="fontawesome-free-5.15.1-web/fontawesome-free-5.15.1-web/css/all.min.css">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+
+  <style>
+    :root{
+      --panel:#f6f5f4;
+      --muted:#8f8b8a;
+      --accent:#bfe8d0;
+    }
+
+    body{
+      background: #f9f9f9; /* subtle framed background */
+      font-family: "Raleway", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      margin: 30px 0;
+      color:#222;
+    }
+
+    .panel {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--panel);
+      padding: 46px 56px;
+      border-radius:6px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+    }
+
+    .top-row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .brand { font-family:"Merriweather", serif; font-size:20px; letter-spacing:1px; }
+    .top-nav { font-size:13px; text-transform:lowercase; color:var(--muted); }
+    .top-nav a { color:var(--muted); text-decoration:none; padding:6px 8px; border-radius:4px }
+    .top-nav a:hover { color:#2b6b47; background: rgba(159,217,177,0.08); }
+
+    .title { text-align:center; font-family:"Merriweather", serif; font-size:22px; margin:28px 0 8px; }
+    .divider { height:1px; background: rgba(140,140,140,0.06); margin-bottom:18px; }
+
+    /* GRID: Exact mosaic layout matching the image reference */
+    .mosaic {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 18px;
+    }
+
+    /* Grid areas to enforce exact order */
+    .mosaic .img1 { grid-area: 1 / 1 / 2 / 2; } /* top left */
+    .mosaic .img2 { grid-area: 1 / 2 / 2 / 3; } /* top right */
+
+    /* middle left large spans rows 2-3 */
+    .mosaic .img3 { grid-area: 2 / 1 / 4 / 2; } /* big left spanning two rows */
+
+    /* right stacked */
+    .mosaic .img4 { grid-area: 2 / 2 / 3 / 3; } /* right top */
+    .mosaic .img5 { grid-area: 3 / 2 / 4 / 3; } /* right bottom */
+
+    /* bottom row under the big left (these are arranged within the implicit grid row) */
+    .mosaic .img6 { grid-area: 4 / 1 / 5 / 2; } /* bottom left */
+    .mosaic .img7 { grid-area: 4 / 2 / 5 / 3; } /* bottom right */
+
+    /* image card common */
+    .mosaic .card {
+      overflow: hidden;
+      border-radius:2px;
+      background:#fff;
+      height:100%;
+      position:relative;
+    }
+    .mosaic img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition: transform .6s ease;
+    }
+    .mosaic .card:hover img { transform: scale(1.03); }
+
+    /* force heights to match reference look */
+    .mosaic .img1 .card, .mosaic .img2 .card { height:240px; }
+    .mosaic .img3 .card { height:510px; } /* large tall block */
+    .mosaic .img4 .card, .mosaic .img5 .card { height:240px; }
+    .mosaic .img6 .card, .mosaic .img7 .card { height:220px; }
+
+    /* callout + thumbs */
+    .callout {
+      text-align:center;
+      color:#c7b7b7;
+      margin:34px 0;
+      font-style:italic;
+      font-size:14px;
+    }
+    .thumbs { display:flex; justify-content:center; gap:12px; margin-bottom:10px; }
+    .thumbs img { width:72px; height:72px; object-fit:cover; border-radius:2px; }
+
+    .footer { text-align:center; color:var(--muted); font-size:13px; margin-top:12px; }
+
+    /* Reveal animation */
+    .reveal { opacity:0; transform: translateY(18px) scale(.995); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.9,.2,1); }
+    .reveal.inview { opacity:1; transform: none; }
+
+    /* Responsive: collapse to single column */
+    @media (max-width: 991.98px) {
+      .mosaic {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+      }
+      .mosaic .img1, .mosaic .img2, .mosaic .img3, .mosaic .img4, .mosaic .img5, .mosaic .img6, .mosaic .img7 {
+        grid-area: auto;
+      }
+      .mosaic .card { height: 220px; }
+    }
+
+  </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top shadow">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <img
+            src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png"
+            alt=""
+            class="me-2"
+            style="width: 100px"
+          />
+          <div>
+            <h6 class="h5-font">Pure</h6>
+            <h6 class="h5-font"><span>FLOWER SHOP</span></h6>
+          </div>
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 text-center">
+            <li class="nav-item">
+              <a class="link-item nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="link-item nav-link" href="shop.html">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="link-item nav-link" href="About.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="link-item nav-link" href="Services.html">Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="link-item nav-link" href="Pricing.html">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="link-item nav-link " href="Team.html">Team</a>
+            </li>
+
+            <!-- Fixed Dropdown with rotating arrow -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link link-item dropdown-toggle d-flex align-items-center justify-content-center active"
+                href="#"
+                id="moreDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                More
+              </a>
+              <ul
+                class="dropdown-menu text-center"
+                aria-labelledby="moreDropdown"
+              >
+                <li>
+                  <a class="dropdown-item" href="product sample1.html"
+                    >Product Details</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item active" href="gallery.html">Gallery</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="contact-sample.html"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <ul class="navbar-nav ms-auto d-flex flex-row">
+            <li class="nav-item mx-2">
+              <a class="list-item-link-icon nav-link" href="#"
+                ><i class="fa fa-search"></i
+              ></a>
+            </li>
+            <li class="nav-item mx-2">
+              <a class="list-item-link-icon nav-link" href="#"
+                ><i class="fa fa-sign-out-alt"></i
+              ></a>
+            </li>
+            <li class="nav-item mx-2">
+              <a class="list-item-link-icon nav-link" href="#"
+                ><i class="fa fa-heart"></i
+              ></a>
+            </li>
+            <li class="nav-item mx-2">
+              <a class="list-item-link-icon nav-link" href="#"
+                ><i class="fa fa-user"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+  <div class="panel mt-5">
+
+    <!-- header -->
+    <!-- <div class="top-row">
+      <div class="brand">HARPER FLORAL CO.</div>
+      <nav class="top-nav">
+        <a href="#">about</a>
+        <a href="#">services</a>
+        <a href="#">portfolio</a>
+        <a href="#">blog</a>
+        <a href="#">contact</a>
+      </nav>
+    </div> -->
+
+    <hr style="border:none; border-top:1px solid rgba(140,140,140,0.06); margin:12px 0 18px;">
+
+    <div class="title">Gallery Title</div>
+    <div class="divider"></div>
+
+    <!-- Mosaic grid: order matches your reference exactly -->
+    <div class="mosaic mt-4">
+
+      <!-- 1: top-left -->
+      <div class="img1 reveal">
+        <div class="card">
+          <img src="Gallery/Home Workstation Sunlight From window 450 Illustration.jpeg" alt="top-left">
+        </div>
+      </div>
+
+      <!-- 2: top-right -->
+      <div class="img2 reveal">
+        <div class="card">
+          <img src="Gallery/Spathiphyllum - Peace Lily.jpeg" alt="top-right">
+        </div>
+      </div>
+
+      <!-- 3: middle-left large (spans two rows) -->
+      <div class="img3 reveal">
+        <div class="card">
+          <img src="Gallery/home green plants, white walls.jpeg" alt="middle-left-large">
+        </div>
+      </div>
+
+      <!-- 4: middle-right top (stacked) -->
+      <div class="img4 reveal">
+        <div class="card">
+          <img src="Gallery/download (11).jpeg" alt="middle-right-top">
+        </div>
+      </div>
+
+      <!-- 5: middle-right bottom (stacked) -->
+      <div class="img5 reveal">
+        <div class="card">
+          <img src="Gallery/download (13).jpeg" alt="middle-right-bottom">
+        </div>
+      </div>
+
+      <!-- 6: bottom-left -->
+      <div class="img6 reveal">
+        <div class="card">
+          <img src="Gallery/Download Modern interior design featuring a chair and a potted plant by a sunlit window for free.jpeg" alt="bottom-left">
+        </div>
+      </div>
+
+      <!-- 7: bottom-right -->
+      <div class="img7 reveal">
+        <div class="card">
+          <img src="Gallery/Large Gray Planter with Brass Stand - World Market.jpeg" alt="bottom-right">
+        </div>
+      </div>
+
+    </div> <!-- end mosaic -->
+
+    <div class="callout reveal" style="margin-top:32px;">
+      Love where you live — let us help make it bloom.<br>
+      <small style="display:block; margin-top:6px; color:#b1b1b1;">FOLLOW ALONG @HARPERFLORALCO</small>
+    </div>
+
+    <div class="thumbs reveal">
+      <img src="shop/download (1).jpeg" alt="t1">
+      <img src="shop/download (4).jpeg" alt="t2">
+      <img src="shop/download (6).jpeg" alt="t3">
+      <img src="photos/pricing/Chinese vase flower arrangement.jpeg" alt="t4">
+      <img src="photos/pricing/Download free image of Decorative indoor potted plant by nun about green leaves, potted plant, flower, leaves, and plant 15041433.jpeg" alt="t5">
+    </div>
+
+    <div class="footer">FAQ &nbsp; // &nbsp; Contact &nbsp; // &nbsp; Terms &nbsp; // &nbsp; Alternate Homepage</div>
+    <div class="footer" style="font-size:12px; color:#b7b7b7; margin-top:8px;">Site design by Harper Floral Studio • Photos from Unsplash</div>
+
+  </div>
+    <section class="sec5 mt-5">
+      <div class="container-fluid">
+        <div class="row align-items-center py-5">
+          <!-- Logo and Social -->
+          <div
+            class="col-lg-3 col-md-4 col-12 mb-4 mb-lg-0 text-center text-lg-start"
+          >
+            <div
+              class="d-flex align-items-center justify-content-center justify-content-lg-start mb-3"
+            >
+              <div class="logo me-2">
+                <img
+                  src="photos/anotherone/Pure_Leaf_Logo_1-removebg-preview.png"
+                  class="img-fluid"
+                  alt="Logo"
+                  style="max-width: 60px"
+                />
+              </div>
+              <div class="logo-name">
+                <p class="mb-0">Pure</p>
+                <p class="my-0"><span>FOLOWER SHOP</span></p>
+              </div>
+            </div>
+
+            <div class="social-icons text-center text-lg-start">
+              <i class="fab fa-instagram mx-2 icon"></i>
+              <i class="fab fa-facebook mx-2 icon"></i>
+              <i class="fab fa-youtube mx-2 icon"></i>
+              <i class="fab fa-github mx-2 icon"></i>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="col-lg-9 col-md-8 col-12">
+            <div class="row text-center text-lg-start">
+              <div class="col-lg-4 col-md-6 col-12 mb-3">
+                <p><span>CONTACT</span></p>
+                <p>info@xtraflower.com</p>
+                <p>+1 (800) 345 – 678</p>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12 mb-3">
+                <p><span>ADDRESS</span></p>
+                <p>1079 Terry Lane,</p>
+                <p>Winter Park, Florida</p>
+              </div>
+              <div class="col-lg-4 col-md-6 col-12 mb-3">
+                <p><span>WORKING HOURS</span></p>
+                <p>Mon-Fri 9 ~ 18</p>
+                <p>Sat-Sun 10 ~ 20</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- IntersectionObserver reveal animation -->
+  <script>
+    (function(){
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver((entries, o) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('inview');
+            o.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      els.forEach(el => obs.observe(el));
+    })();
+  </script>
+
+</body>
+</html>
